@@ -1,127 +1,136 @@
 "use client";
 
+import Link from "next/link";
+
 export default function CartPage() {
   return (
-    <main className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
-      <div className="mb-8">
-        <h2 className="text-4xl font-extrabold text-primary">Your Cart</h2>
-        <p className="mt-2 text-lg text-primary/70 dark:text-primary/60">
-          Review your items and proceed to checkout.
-        </p>
-      </div>
+    <main className="min-h-screen bg-background-light py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="mb-10">
+          <h1 className="text-5xl font-bold text-text-light mb-3 font-serif">Shopping Cart</h1>
+          <p className="text-lg text-text-light/70">
+            Review your items and proceed to checkout
+          </p>
+        </div>
 
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-          <div className="space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Cart Items */}
+          <div className="lg:col-span-2 space-y-4">
             {/* Cart Item 1 */}
-            <div className="flex items-center gap-6 rounded-lg bg-white/50 p-4 shadow-md dark:bg-background-dark/50">
-              <img
-                alt="Cappuccino"
-                className="h-24 w-24 rounded-md object-cover"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqESkSzOVWZIvtG8DXxm2gLUOpygoZ4Wb6b4JvFrMmHaguxusi2yn0J-Z9fOV3AtYNgXVoDDtMF7eLchbCO0GibMSSr-5i8rgMua22egaz6a5zIlos__k_HLfUqEkkLdwzJcsuUSO7vsn_iaYk6uQemzPFUEEIeIFW-mbiP9jv5KFC1D-ffaDUwx2bJ3bN1BxhJJOmbVaTrL0sbRpiSykRNttuaYhmXUrY9OgXq9fv6KD7rMmVZrWSMTQPO-5nxrFQBRjEq2v3BRMV"
-              />
-              <div className="flex-1">
-                <h3 className="text-lg font-bold">Cappuccino</h3>
-                <p className="text-sm text-primary/80 dark:text-primary/70">
-                  Espresso with steamed milk and foam
-                </p>
-                <p className="mt-1 text-lg font-bold text-primary">Rp 25.000</p>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="flex items-center rounded-lg border border-primary/20 dark:border-primary/30">
-                  <button className="px-3 py-1 text-lg text-primary hover:bg-primary/10 dark:hover:bg-primary/20">
-                    -
-                  </button>
-                  <span className="px-4 py-1 font-bold">2</span>
-                  <button className="px-3 py-1 text-lg text-primary hover:bg-primary/10 dark:hover:bg-primary/20">
-                    +
+            <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
+              <div className="flex items-center gap-6">
+                <img
+                  alt="Cappuccino"
+                  className="h-28 w-28 rounded-lg object-cover shadow-sm"
+                  src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=200&h=200&fit=crop"
+                />
+                <div className="flex-1">
+                  <h3 className="text-xl font-bold text-text-light mb-2">Cappuccino</h3>
+                  <p className="text-sm text-text-light/70 mb-3">
+                    Espresso with steamed milk and foam
+                  </p>
+                  <p className="text-2xl font-bold text-primary">Rp 25.000</p>
+                </div>
+                <div className="flex flex-col items-end gap-4">
+                  <div className="flex items-center gap-3 bg-background-light rounded-lg p-1">
+                    <button className="w-8 h-8 rounded-md bg-white text-primary hover:bg-primary hover:text-white transition font-bold shadow-sm">
+                      -
+                    </button>
+                    <span className="w-12 text-center font-bold text-lg">2</span>
+                    <button className="w-8 h-8 rounded-md bg-white text-primary hover:bg-primary hover:text-white transition font-bold shadow-sm">
+                      +
+                    </button>
+                  </div>
+                  <button className="text-red-500 hover:text-red-600 transition">
+                    <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
                   </button>
                 </div>
-                <button className="text-primary/50 hover:text-red-500 dark:text-primary/70 dark:hover:text-red-400">
-                  <svg
-                    className="h-6 w-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                    />
-                  </svg>
-                </button>
               </div>
             </div>
 
             {/* Cart Item 2 */}
-            <div className="flex items-center gap-6 rounded-lg bg-white/50 p-4 shadow-md dark:bg-background-dark/50">
-              <img
-                alt="Herbal Tea"
-                className="h-24 w-24 rounded-md object-cover"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLqUnrUYubknHSBk6HQi0PxOipaGLJ3DerbUpNKEgFpuYWUBpEuXiZEgIW1L-lLeZ_QuTjVrnH8KZCUg563z3F9IFCNm3O0MunWSIUGZrjt2jyoRy53_AZpFAgiHdK5XiD3RbpklZ7lNsxHvRerqWlAb6W-BRy3G-njrf9wVqzscCw-DIivO2XHwy5MWooEm_PWlkbNKeQhiB11knVQw437ld0CHhH0tOCAyFwTBUblNqEtvBXxcVY8XSYIdBlwxnjGm3YY-JVCHVD"
-              />
-              <div className="flex-1">
-                <h3 className="text-lg font-bold">Herbal Tea</h3>
-                <p className="text-sm text-primary/80 dark:text-primary/70">
-                  Caffeine-free herbal infusions
-                </p>
-                <p className="mt-1 text-lg font-bold text-primary">Rp 20.000</p>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="flex items-center rounded-lg border border-primary/20 dark:border-primary/30">
-                  <button className="px-3 py-1 text-lg text-primary hover:bg-primary/10 dark:hover:bg-primary/20">
-                    -
-                  </button>
-                  <span className="px-4 py-1 font-bold">1</span>
-                  <button className="px-3 py-1 text-lg text-primary hover:bg-primary/10 dark:hover:bg-primary/20">
-                    +
+            <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
+              <div className="flex items-center gap-6">
+                <img
+                  alt="Croissant"
+                  className="h-28 w-28 rounded-lg object-cover shadow-sm"
+                  src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=200&h=200&fit=crop"
+                />
+                <div className="flex-1">
+                  <h3 className="text-xl font-bold text-text-light mb-2">Croissant</h3>
+                  <p className="text-sm text-text-light/70 mb-3">
+                    Buttery, flaky French pastry
+                  </p>
+                  <p className="text-2xl font-bold text-primary">Rp 20.000</p>
+                </div>
+                <div className="flex flex-col items-end gap-4">
+                  <div className="flex items-center gap-3 bg-background-light rounded-lg p-1">
+                    <button className="w-8 h-8 rounded-md bg-white text-primary hover:bg-primary hover:text-white transition font-bold shadow-sm">
+                      -
+                    </button>
+                    <span className="w-12 text-center font-bold text-lg">1</span>
+                    <button className="w-8 h-8 rounded-md bg-white text-primary hover:bg-primary hover:text-white transition font-bold shadow-sm">
+                      +
+                    </button>
+                  </div>
+                  <button className="text-red-500 hover:text-red-600 transition">
+                    <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
                   </button>
                 </div>
-                <button className="text-primary/50 hover:text-red-500 dark:text-primary/70 dark:hover:text-red-400">
-                  <svg
-                    className="h-6 w-6"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                    />
-                  </svg>
-                </button>
               </div>
             </div>
-          </div>
-        </div>
 
-        {/* Order Summary */}
-        <div className="lg:col-span-1">
-          <div className="rounded-lg bg-white/50 p-6 shadow-md dark:bg-background-dark/50">
-            <h3 className="mb-6 text-xl font-bold text-primary">Order Summary</h3>
-            <div className="space-y-4">
-              <div className="flex justify-between">
-                <p className="text-primary/80 dark:text-primary/70">Subtotal</p>
-                <p className="font-semibold">Rp 70.000</p>
-              </div>
-              <div className="flex justify-between">
-                <p className="text-primary/80 dark:text-primary/70">Tax (10%)</p>
-                <p className="font-semibold">Rp 7.000</p>
-              </div>
-              <div className="border-t border-primary/20 pt-4 dark:border-primary/30">
-                <div className="flex justify-between">
-                  <p className="text-lg font-bold">Total</p>
-                  <p className="text-lg font-bold text-primary">Rp 77.000</p>
+            {/* Continue Shopping */}
+            <Link href="/menu" className="inline-flex items-center gap-2 text-primary hover:text-primary/80 font-semibold mt-6">
+              <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+              </svg>
+              Continue Shopping
+            </Link>
+          </div>
+
+          {/* Order Summary */}
+          <div className="lg:col-span-1">
+            <div className="bg-white rounded-xl p-6 shadow-lg sticky top-24">
+              <h3 className="text-2xl font-bold text-text-light mb-6">Order Summary</h3>
+              
+              <div className="space-y-4 mb-6">
+                <div className="flex justify-between items-center">
+                  <span className="text-text-light/70">Subtotal (3 items)</span>
+                  <span className="font-semibold text-text-light">Rp 70.000</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-text-light/70">Tax (10%)</span>
+                  <span className="font-semibold text-text-light">Rp 7.000</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-text-light/70">Delivery Fee</span>
+                  <span className="font-semibold text-green-600">FREE</span>
                 </div>
               </div>
+
+              <div className="border-t border-gray-200 pt-4 mb-6">
+                <div className="flex justify-between items-center">
+                  <span className="text-xl font-bold text-text-light">Total</span>
+                  <span className="text-3xl font-bold text-primary">Rp 77.000</span>
+                </div>
+              </div>
+
+              <Link href="/order-confirmation">
+                <button className="w-full bg-primary text-white py-4 rounded-lg font-bold text-lg hover:bg-primary/90 transition shadow-md hover:shadow-lg mb-3">
+                  Proceed to Checkout
+                </button>
+              </Link>
+              
+              <p className="text-xs text-text-light/60 text-center">
+                Secure checkout powered by Kafé
+              </p>
             </div>
-            <button className="mt-8 w-full rounded-lg bg-primary py-3 text-lg font-bold text-white hover:bg-primary/90">
-              Proceed to Checkout
-            </button>
           </div>
         </div>
       </div>

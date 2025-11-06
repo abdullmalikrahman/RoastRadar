@@ -1,103 +1,129 @@
 export default function ContactPage() {
   return (
-    <main className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
-      <div className="text-center">
-        <h2 className="text-4xl font-extrabold tracking-tight text-primary sm:text-5xl">Contact Us</h2>
-        <p className="mt-4 max-w-2xl mx-auto text-lg text-primary/70 dark:text-primary/60">
-          We'd love to hear from you! Send us a message and we'll get back to you as soon as possible.
-        </p>
-      </div>
-
-      <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-12">
-        {/* Contact Form */}
-        <div className="bg-white/50 dark:bg-background-dark/50 p-8 rounded-lg shadow-md md:order-2">
-          <form action="#" className="space-y-6" method="POST">
-            <div>
-              <label className="block text-sm font-medium text-primary" htmlFor="name">
-                Full Name
-              </label>
-              <div className="mt-1">
-                <input
-                  autoComplete="name"
-                  className="form-input block w-full rounded-lg border-primary/20 dark:border-primary/30 bg-background-light dark:bg-background-dark py-2 px-4 text-sm focus:border-primary focus:ring-primary"
-                  id="name"
-                  name="name"
-                  type="text"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-primary" htmlFor="email">
-                Email Address
-              </label>
-              <div className="mt-1">
-                <input
-                  autoComplete="email"
-                  className="form-input block w-full rounded-lg border-primary/20 dark:border-primary/30 bg-background-light dark:bg-background-dark py-2 px-4 text-sm focus:border-primary focus:ring-primary"
-                  id="email"
-                  name="email"
-                  type="email"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-primary" htmlFor="message">
-                Message
-              </label>
-              <div className="mt-1">
-                <textarea
-                  className="form-textarea block w-full rounded-lg border-primary/20 dark:border-primary/30 bg-background-light dark:bg-background-dark py-2 px-4 text-sm focus:border-primary focus:ring-primary"
-                  id="message"
-                  name="message"
-                  rows={4}
-                ></textarea>
-              </div>
-            </div>
-
-            <div>
-              <button
-                className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
-                type="submit"
-              >
-                Send Message
-              </button>
-            </div>
-          </form>
+    <main className="min-h-screen bg-background-light py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <h1 className="text-5xl font-bold text-text-light mb-4 font-serif">Get In Touch</h1>
+          <p className="text-xl text-text-light/70 max-w-2xl mx-auto">
+            We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+          </p>
         </div>
 
-        {/* Contact Info */}
-        <div className="space-y-8 md:order-1">
-          <div>
-            <h3 className="text-xl font-bold text-primary flex items-center gap-2">
-              <span className="material-symbols-outlined">location_on</span> Address
-            </h3>
-            <p className="mt-2 text-primary/80 dark:text-primary/70">
-              123 Coffee Street, Jakarta, Indonesia 12345
-            </p>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+          {/* Contact Information */}
+          <div className="lg:col-span-1 space-y-6">
+            <div className="bg-white rounded-xl p-6 shadow-md">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <span className="material-symbols-outlined text-primary text-2xl">location_on</span>
+                </div>
+                <div>
+                  <h3 className="font-bold text-text-light mb-2">Visit Us</h3>
+                  <p className="text-text-light/70">123 Coffee Street<br />Jakarta, Indonesia 12345</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl p-6 shadow-md">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <span className="material-symbols-outlined text-primary text-2xl">phone</span>
+                </div>
+                <div>
+                  <h3 className="font-bold text-text-light mb-2">Call Us</h3>
+                  <p className="text-text-light/70">+62 21 1234 5678<br />Mon-Sun: 7am - 10pm</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl p-6 shadow-md">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <span className="material-symbols-outlined text-primary text-2xl">mail</span>
+                </div>
+                <div>
+                  <h3 className="font-bold text-text-light mb-2">Email Us</h3>
+                  <p className="text-text-light/70">hello@kafe.com<br />support@kafe.com</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Social Media */}
+            <div className="bg-white rounded-xl p-6 shadow-md">
+              <h3 className="font-bold text-text-light mb-4">Follow Us</h3>
+              <div className="flex gap-3">
+                <button className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition text-primary">
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </button>
+                <button className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition text-primary">
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </button>
+                <button className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition text-primary">
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+                </button>
+              </div>
+            </div>
           </div>
 
-          <div>
-            <h3 className="text-xl font-bold text-primary flex items-center gap-2">
-              <span className="material-symbols-outlined">call</span> Phone
-            </h3>
-            <p className="mt-2 text-primary/80 dark:text-primary/70">(+62) 21 1234 5678</p>
-          </div>
+          {/* Contact Form */}
+          <div className="lg:col-span-2">
+            <div className="bg-white rounded-xl p-8 shadow-lg">
+              <h2 className="text-2xl font-bold text-text-light mb-6">Send us a Message</h2>
+              <form className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-sm font-medium text-text-light mb-2">
+                      Your Name
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="John Doe"
+                      className="w-full px-4 py-3 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-text-light mb-2">
+                      Email Address
+                    </label>
+                    <input
+                      type="email"
+                      placeholder="john@example.com"
+                      className="w-full px-4 py-3 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition"
+                    />
+                  </div>
+                </div>
 
-          <div>
-            <h3 className="text-xl font-bold text-primary flex items-center gap-2">
-              <span className="material-symbols-outlined">email</span> Email
-            </h3>
-            <p className="mt-2 text-primary/80 dark:text-primary/70">hello@kafe.com</p>
-          </div>
+                <div>
+                  <label className="block text-sm font-medium text-text-light mb-2">
+                    Subject
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="How can we help you?"
+                    className="w-full px-4 py-3 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition"
+                  />
+                </div>
 
-          <div>
-            <h3 className="text-xl font-bold text-primary flex items-center gap-2">
-              <span className="material-symbols-outlined">schedule</span> Opening Hours
-            </h3>
-            <p className="mt-2 text-primary/80 dark:text-primary/70">Monday - Friday: 8:00 AM - 8:00 PM</p>
-            <p className="mt-1 text-primary/80 dark:text-primary/70">Saturday - Sunday: 9:00 AM - 9:00 PM</p>
+                <div>
+                  <label className="block text-sm font-medium text-text-light mb-2">
+                    Message
+                  </label>
+                  <textarea
+                    rows={6}
+                    placeholder="Tell us more about your inquiry..."
+                    className="w-full px-4 py-3 rounded-lg border border-primary/20 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition resize-none"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full bg-primary text-white py-4 rounded-lg font-bold text-lg hover:bg-primary/90 transition shadow-md hover:shadow-lg"
+                >
+                  Send Message
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       </div>

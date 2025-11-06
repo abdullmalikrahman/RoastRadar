@@ -57,32 +57,84 @@ const menuItems = {
       image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA3BiWNW2WSE6MarLiH1xtrmpSqLCmzxV3D4ruEsDrA5l2cSyjDzqB1RRBpvvn6dm4NOzf9is_3R9v6cjkNY62_USP_oryV-hgcO1srHPo1EEMaoyirxcSl3c37nEQmSishMDT8iHIvCRmGgcZvVvcMM-K1xDL94KWn2meY53O2MTfnWWuh-y2QJBIngNWOh6Ro-UnPBClKwc0OvUvv-YGcY_WcGLd8x2AhkA4C5PcY6vTClWuCYvaGWd2T59ai1zb5g0ILdFJ_03Rl',
     },
   ],
-  Pastries: [],
-  Sandwiches: [],
+  Pastries: [
+    {
+      name: 'Croissant',
+      description: 'Buttery, flaky French pastry',
+      price: 20000,
+      image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&h=300&fit=crop',
+    },
+    {
+      name: 'Chocolate Muffin',
+      description: 'Rich chocolate muffin',
+      price: 18000,
+      image: 'https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=400&h=300&fit=crop',
+    },
+    {
+      name: 'Blueberry Scone',
+      description: 'Fresh blueberry scone',
+      price: 22000,
+      image: 'https://images.unsplash.com/photo-1626185616420-b67b6f3e3c76?w=400&h=300&fit=crop',
+    },
+    {
+      name: 'Cinnamon Roll',
+      description: 'Sweet cinnamon roll with icing',
+      price: 25000,
+      image: 'https://images.unsplash.com/photo-1626181097336-9f1cec04e91c?w=400&h=300&fit=crop',
+    },
+  ],
+  Sandwiches: [
+    {
+      name: 'Club Sandwich',
+      description: 'Triple-decker with chicken and bacon',
+      price: 45000,
+      image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&h=300&fit=crop',
+    },
+    {
+      name: 'Veggie Wrap',
+      description: 'Fresh vegetables in tortilla wrap',
+      price: 38000,
+      image: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&h=300&fit=crop',
+    },
+    {
+      name: 'Tuna Melt',
+      description: 'Grilled tuna sandwich with cheese',
+      price: 42000,
+      image: 'https://images.unsplash.com/photo-1528736235302-52922df5c122?w=400&h=300&fit=crop',
+    },
+    {
+      name: 'BLT Sandwich',
+      description: 'Bacon, lettuce, and tomato classic',
+      price: 40000,
+      image: 'https://images.unsplash.com/photo-1553909489-cd47e0907980?w=400&h=300&fit=crop',
+    },
+  ],
 };
 
 export default function MenuPage() {
   const [selectedCategory, setSelectedCategory] = useState('Coffee');
 
   return (
-    <main className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mb-8 text-center">
-        <h2 className="text-4xl font-extrabold text-primary">Our Menu</h2>
-        <p className="mt-2 text-lg text-primary/70 dark:text-primary/60">
-          Deliciously crafted coffees, teas, and bites.
+    <main className="min-h-screen bg-background-light py-12">
+      {/* Hero Section */}
+      <div className="mb-12 text-center px-4">
+        <h1 className="text-5xl font-bold text-text-light mb-4 font-serif">Our Menu</h1>
+        <p className="text-xl text-text-light/70 max-w-2xl mx-auto">
+          Deliciously crafted coffees, teas, and bites made with passion and expertise
         </p>
       </div>
 
-      <div className="mb-8 flex justify-center">
-        <div className="flex flex-wrap justify-center gap-2 rounded-full bg-primary/10 p-2 dark:bg-primary/20">
+      {/* Category Tabs */}
+      <div className="mb-12 flex justify-center px-4">
+        <div className="inline-flex flex-wrap justify-center gap-3 bg-white rounded-xl p-2 shadow-md">
           {categories.map((category) => (
             <button
               key={category}
               onClick={() => setSelectedCategory(category)}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+              className={`px-6 py-3 rounded-lg text-sm font-semibold transition-all duration-300 ${
                 selectedCategory === category
-                  ? 'bg-primary text-white'
-                  : 'text-primary hover:bg-primary hover:text-white'
+                  ? 'bg-primary text-white shadow-md scale-105'
+                  : 'text-text-light hover:bg-primary/10'
               }`}
             >
               {category}
@@ -91,32 +143,46 @@ export default function MenuPage() {
         </div>
       </div>
 
-      <div className="space-y-12">
-        <div>
-          <h3 className="mb-6 text-2xl font-bold text-primary">{selectedCategory}</h3>
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            {menuItems[selectedCategory as keyof typeof menuItems].map((item, index) => (
-              <div
-                key={index}
-                className="group flex transform flex-col overflow-hidden rounded-lg bg-white/50 shadow-md transition-transform duration-300 hover:-translate-y-1 dark:bg-background-dark/50"
-              >
-                <div
-                  className="h-48 w-full bg-cover bg-center"
-                  style={{ backgroundImage: `url("${item.image}")` }}
-                ></div>
-                <div className="flex flex-1 flex-col p-4">
-                  <h4 className="text-lg font-bold">{item.name}</h4>
-                  <p className="flex-1 text-sm text-primary/80 dark:text-primary/70">
-                    {item.description}
-                  </p>
-                  <p className="mt-2 text-lg font-bold text-primary">
+      {/* Menu Items */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {menuItems[selectedCategory as keyof typeof menuItems].map((item, index) => (
+            <div
+              key={index}
+              className="group bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-2"
+            >
+              <div className="relative h-48 overflow-hidden">
+                <img 
+                  src={item.image} 
+                  alt={item.name}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              </div>
+              <div className="p-6">
+                <h4 className="text-xl font-bold text-text-light mb-2">{item.name}</h4>
+                <p className="text-text-light/70 text-sm mb-4 line-clamp-2">
+                  {item.description}
+                </p>
+                <div className="flex items-center justify-between">
+                  <span className="text-2xl font-bold text-primary">
                     Rp {item.price.toLocaleString('id-ID')}
-                  </p>
+                  </span>
+                  <button className="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-all duration-300 font-semibold text-sm shadow-md hover:shadow-lg">
+                    Add to Cart
+                  </button>
                 </div>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
+
+        {/* Empty State */}
+        {menuItems[selectedCategory as keyof typeof menuItems].length === 0 && (
+          <div className="text-center py-20">
+            <p className="text-2xl text-text-light/50">No items available in this category</p>
+          </div>
+        )}
       </div>
     </main>
   );
