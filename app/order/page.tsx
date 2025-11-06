@@ -2,14 +2,26 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useCart } from "@/contexts/CartContext";
+import { ToastContainer } from "@/components/Toast";
 
 export default function OrderPage() {
   const [orderType, setOrderType] = useState<"dine-in" | "takeaway" | "delivery">("dine-in");
-  const [selectedItems, setSelectedItems] = useState<any[]>([]);
+  const { items, addToCart, updateQuantity, removeFromCart, getCartTotal, getCartCount } = useCart();
+  const [toasts, setToasts] = useState<Array<{ id: string; message: string; type?: 'success' | 'error' | 'info' }>>([]);
+
+  const showToast = (message: string, type: 'success' | 'error' | 'info' = 'success') => {
+    const id = Date.now().toString();
+    setToasts(prev => [...prev, { id, message, type }]);
+  };
+
+  const removeToast = (id: string) => {
+    setToasts(prev => prev.filter(t => t.id !== id));
+  };
 
   const popularItems = [
     {
-      id: 1,
+      id: 2,
       name: "Cappuccino",
       description: "Espresso with steamed milk and foam",
       price: 25000,
@@ -17,7 +29,7 @@ export default function OrderPage() {
       category: "Coffee"
     },
     {
-      id: 2,
+      id: 3,
       name: "Latte",
       description: "Espresso with steamed milk",
       price: 25000,
@@ -25,7 +37,7 @@ export default function OrderPage() {
       category: "Coffee"
     },
     {
-      id: 3,
+      id: 9,
       name: "Croissant",
       description: "Buttery, flaky French pastry",
       price: 20000,
@@ -33,7 +45,7 @@ export default function OrderPage() {
       category: "Pastry"
     },
     {
-      id: 4,
+      id: 13,
       name: "Club Sandwich",
       description: "Triple-decker with chicken and bacon",
       price: 45000,
@@ -41,7 +53,7 @@ export default function OrderPage() {
       category: "Food"
     },
     {
-      id: 5,
+      id: 6,
       name: "Green Tea",
       description: "Refreshing green tea",
       price: 18000,
@@ -49,7 +61,7 @@ export default function OrderPage() {
       category: "Tea"
     },
     {
-      id: 6,
+      id: 10,
       name: "Chocolate Muffin",
       description: "Rich chocolate muffin",
       price: 18000,
@@ -58,37 +70,26 @@ export default function OrderPage() {
     },
   ];
 
-  const addToOrder = (item: any) => {
-    const existingItem = selectedItems.find(i => i.id === item.id);
-    if (existingItem) {
-      setSelectedItems(selectedItems.map(i => 
-        i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i
-      ));
-    } else {
-      setSelectedItems([...selectedItems, { ...item, quantity: 1 }]);
-    }
+  const handleAddToCart = (item: typeof popularItems[0]) => {
+    addToCart({
+      id: item.id,
+      name: item.name,
+      price: item.price,
+      image: item.image,
+      category: item.category,
+      description: item.description,
+    });
+    showToast(`${item.name} added to cart!`, 'success');
   };
 
-  const removeFromOrder = (itemId: number) => {
-    setSelectedItems(selectedItems.filter(i => i.id !== itemId));
-  };
-
-  const updateQuantity = (itemId: number, change: number) => {
-    setSelectedItems(selectedItems.map(i => {
-      if (i.id === itemId) {
-        const newQuantity = i.quantity + change;
-        return newQuantity > 0 ? { ...i, quantity: newQuantity } : i;
-      }
-      return i;
-    }).filter(i => i.quantity > 0));
-  };
-
-  const subtotal = selectedItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  const subtotal = getCartTotal();
   const tax = subtotal * 0.1;
   const total = subtotal + tax;
 
   return (
     <main className="min-h-screen bg-background-light">
+      <ToastContainer toasts={toasts} removeToast={removeToast} />
+      
       {/* Hero Section */}
       <section className="bg-gradient-to-r from-primary to-primary/80 text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -146,7 +147,7 @@ export default function OrderPage() {
             <div className="lg:col-span-2">
               <div className="flex justify-between items-center mb-6">
                 <h2 className="text-3xl font-bold text-text-light">Popular Items</h2>
-                <Link href="/menu" className="text-primary hover:text-primary/80 font-semibold flex items-center gap-1">
+                <Link href="/menu" className="text-primary hover:text-primary/80 font-semibold flex items-center gap-1 hover:gap-2 transition-all">
                   View All Menu
                   <span className="material-symbols-outlined">arrow_forward</span>
                 </Link>
@@ -177,8 +178,8 @@ export default function OrderPage() {
                             Rp {item.price.toLocaleString('id-ID')}
                           </span>
                           <button
-                            onClick={() => addToOrder(item)}
-                            className="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition font-semibold text-sm shadow-md flex items-center gap-1"
+                            onClick={() => handleAddToCart(item)}
+                            className="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition font-semibold text-sm shadow-md flex items-center gap-1 hover:scale-105 active:scale-95"
                           >
                             <span className="material-symbols-outlined text-lg">add</span>
                             Add
@@ -191,12 +192,12 @@ export default function OrderPage() {
               </div>
 
               {/* Browse Full Menu */}
-              <div className="mt-8 bg-gradient-to-r from-primary/10 to-primary/5 rounded-xl p-8 text-center">
+              <div className="mt-8 bg-gradient-to-r from-primary/10 to-primary/5 rounded-xl p-8 text-center hover:scale-[1.02] transition-transform">
                 <h3 className="text-2xl font-bold text-text-light mb-3">Looking for something else?</h3>
                 <p className="text-text-light/70 mb-4">Explore our full menu with more options</p>
                 <Link
                   href="/menu"
-                  className="inline-block px-8 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition font-semibold shadow-md"
+                  className="inline-block px-8 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition font-semibold shadow-md hover:scale-105 active:scale-95"
                 >
                   Browse Full Menu
                 </Link>
@@ -211,7 +212,7 @@ export default function OrderPage() {
                   <h3 className="text-2xl font-bold text-text-light">Your Order</h3>
                 </div>
 
-                {selectedItems.length === 0 ? (
+                {items.length === 0 ? (
                   <div className="text-center py-12">
                     <span className="material-symbols-outlined text-6xl text-text-light/20 mb-4 block">shopping_cart</span>
                     <p className="text-text-light/60">No items added yet</p>
@@ -221,8 +222,8 @@ export default function OrderPage() {
                   <>
                     {/* Order Items */}
                     <div className="space-y-4 mb-6 max-h-96 overflow-y-auto pr-2">
-                      {selectedItems.map((item) => (
-                        <div key={item.id} className="flex gap-3 bg-background-light/50 rounded-lg p-3">
+                      {items.map((item) => (
+                        <div key={item.id} className="flex gap-3 bg-background-light/50 rounded-lg p-3 hover:bg-background-light transition">
                           <img
                             src={item.image}
                             alt={item.name}
@@ -235,20 +236,20 @@ export default function OrderPage() {
                             </p>
                             <div className="flex items-center gap-2 mt-1">
                               <button
-                                onClick={() => updateQuantity(item.id, -1)}
+                                onClick={() => updateQuantity(item.id, item.quantity - 1)}
                                 className="w-6 h-6 rounded-md bg-white border border-primary/20 text-primary hover:bg-primary hover:text-white transition flex items-center justify-center"
                               >
                                 <span className="material-symbols-outlined text-sm">remove</span>
                               </button>
                               <span className="w-8 text-center font-bold text-sm">{item.quantity}</span>
                               <button
-                                onClick={() => updateQuantity(item.id, 1)}
+                                onClick={() => updateQuantity(item.id, item.quantity + 1)}
                                 className="w-6 h-6 rounded-md bg-white border border-primary/20 text-primary hover:bg-primary hover:text-white transition flex items-center justify-center"
                               >
                                 <span className="material-symbols-outlined text-sm">add</span>
                               </button>
                               <button
-                                onClick={() => removeFromOrder(item.id)}
+                                onClick={() => removeFromCart(item.id)}
                                 className="ml-auto text-red-500 hover:text-red-600"
                               >
                                 <span className="material-symbols-outlined text-lg">delete</span>
@@ -272,7 +273,7 @@ export default function OrderPage() {
                     {/* Totals */}
                     <div className="space-y-3 mb-6">
                       <div className="flex justify-between text-text-light/70">
-                        <span>Subtotal ({selectedItems.reduce((sum, i) => sum + i.quantity, 0)} items)</span>
+                        <span>Subtotal ({getCartCount()} items)</span>
                         <span className="font-semibold">Rp {subtotal.toLocaleString('id-ID')}</span>
                       </div>
                       <div className="flex justify-between text-text-light/70">
@@ -297,17 +298,16 @@ export default function OrderPage() {
 
                     {/* Action Buttons */}
                     <Link href="/order-confirmation">
-                      <button className="w-full bg-primary text-white py-4 rounded-lg font-bold text-lg hover:bg-primary/90 transition shadow-md hover:shadow-lg mb-3 flex items-center justify-center gap-2">
+                      <button className="w-full bg-primary text-white py-4 rounded-lg font-bold text-lg hover:bg-primary/90 transition shadow-md hover:shadow-lg mb-3 flex items-center justify-center gap-2 hover:scale-105 active:scale-95">
                         <span className="material-symbols-outlined">check_circle</span>
                         Place Order
                       </button>
                     </Link>
-                    <button
-                      onClick={() => setSelectedItems([])}
-                      className="w-full bg-gray-200 text-text-light py-3 rounded-lg font-semibold hover:bg-gray-300 transition"
-                    >
-                      Clear Order
-                    </button>
+                    <Link href="/cart">
+                      <button className="w-full bg-gray-200 text-text-light py-3 rounded-lg font-semibold hover:bg-gray-300 transition">
+                        View Full Cart
+                      </button>
+                    </Link>
                   </>
                 )}
               </div>
