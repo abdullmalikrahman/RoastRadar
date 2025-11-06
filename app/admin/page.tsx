@@ -89,28 +89,28 @@ export default function AdminDashboard() {
       name: "Cappuccino", 
       sold: 156,
       revenue: "Rp 3.900.000",
-      image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=100&h=100&fit=crop",
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCqESkSzOVWZIvtG8DXxm2gLUOpygoZ4Wb6b4JvFrMmHaguxusi2yn0J-Z9fOV3AtYNgXVoDDtMF7eLchbCO0GibMSSr-5i8rgMua22egaz6a5zIlos__k_HLfUqEkkLdwzJcsuUSO7vsn_iaYk6uQemzPFUEEIeIFW-mbiP9jv5KFC1D-ffaDUwx2bJ3bN1BxhJJOmbVaTrL0sbRpiSykRNttuaYhmXUrY9OgXq9fv6KD7rMmVZrWSMTQPO-5nxrFQBRjEq2v3BRMV",
       trend: "+15%"
-    },
-    { 
-      name: "Croissant", 
-      sold: 143,
-      revenue: "Rp 2.860.000",
-      image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=100&h=100&fit=crop",
-      trend: "+12%"
     },
     { 
       name: "Latte", 
       sold: 128,
       revenue: "Rp 3.200.000",
-      image: "https://images.unsplash.com/photo-1561047029-3000c68339ca?w=100&h=100&fit=crop",
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuB3C_ceOnOxRWIMw7CdfcS_Q7SdLn67fOZgCIaz0pesCOvJ3w9LJQ9P7HDGbUz4bmRkYQIn738XW0RTsvIXf9beaIa4nLQjwzd4W9MIZG3P4an7BBGkERIF9TzCwnLn1siZPSgcIePtaC3rrIdSFllmor1hU5BXmOcoXUOXP3-4Z9M0Y-RGMtEhuVqQf6YuepMN0oKKVG5wevBhdV_2sCSfhh5HPgKOdVZI9c_CcfHBSxkF4zjAsXu4UE-dJkUz5R7wIGd0uWj87Fid",
       trend: "+8%"
     },
     { 
-      name: "Matcha Latte", 
-      sold: 98,
-      revenue: "Rp 2.744.000",
-      image: "https://images.unsplash.com/photo-1536013146277-68c8d2b9d4f5?w=100&h=100&fit=crop",
+      name: "Croissant", 
+      sold: 120,
+      revenue: "Rp 2.400.000",
+      image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=100&h=100&fit=crop",
+      trend: "+12%"
+    },
+    { 
+      name: "Espresso", 
+      sold: 95,
+      revenue: "Rp 1.900.000",
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCnDeeLRmY2c9rfd2RgDN1amkdYGVeSlG33fK4GWPlULPVBq4vO0CIvxFSuD9lJ-SJinPwG-LWo6JfhrXFNOqBZQjeJFolBZP9tB8O3kmMMsNGqDLWowJbp5qqUQTdIyQOAZFix0W499agRLKa0l1j6tqmIp64zqvDalGO5dsxhfoQGMbZfRkShXz2-2tlweJBij6mLO0YGDyMemDaR42Q4nhUtyyk8C7tVGG4vRbxrCphZsc2sM1LFSMZgtAEwKgWHCpKZeC_eRrHu",
       trend: "+20%"
     },
   ];
