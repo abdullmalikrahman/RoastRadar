@@ -51,9 +51,11 @@ export default function Header() {
           </div>
           <input className="form-input w-full rounded-lg border-primary/20 dark:border-primary/30 bg-background-light dark:bg-background-dark py-2 pl-10 pr-4 text-sm focus:border-primary focus:ring-primary" placeholder="Search"/>
         </div>
-        <button className="rounded-lg bg-primary/20 dark:bg-primary/30 px-4 py-2 text-sm font-bold text-primary hover:bg-primary/30 dark:hover:bg-primary/40">
-          Log In
-        </button>
+        <Link href="/login">
+          <button className="rounded-lg bg-primary/20 dark:bg-primary/30 px-4 py-2 text-sm font-bold text-primary hover:bg-primary/30 dark:hover:bg-primary/40">
+            Log In
+          </button>
+        </Link>
         <Link href="/cart">
           <button className="rounded-lg bg-primary p-2 text-white">
             <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
