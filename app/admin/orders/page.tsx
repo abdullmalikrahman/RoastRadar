@@ -172,7 +172,7 @@ export default function OrderManagement() {
               }`}
             >
               <span className="material-symbols-outlined">view_kanban</span>
-              Kanban
+              Order
             </button>
             <button
               onClick={() => setViewMode("list")}
